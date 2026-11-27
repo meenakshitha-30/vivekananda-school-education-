@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Arial", "Helvetica Neue", sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body { color: #172d46; }
+  button, summary, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  button, summary { cursor: pointer; }
+  a, button { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid #b98c43; outline-offset: 5px; }
+  ::selection { background: #ddc18b; color: #122c49; }
+}
+
+@utility page-width {
+  width: min(1280px, calc(100% - 80px));
+  margin-inline: auto;
+  @media (max-width: 640px) { width: calc(100% - 40px); }
+}
+@utility eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .21em;
+  color: #a77e3c;
+}
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: #bd9655;
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+  &:hover { background: #a57c3b; transform: translateY(-2px); }
+}
+@utility form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #233a51;
+}
+@utility form-input {
+  width: 100%;
+  border: 1px solid #e2e3e3;
+  background: #fdfdfc;
+  padding: 13px 14px;
+  font-size: 12px;
+  color: #334155;
+  outline-offset: 2px;
+  &::placeholder { color: #92999f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
